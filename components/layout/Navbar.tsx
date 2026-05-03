@@ -16,7 +16,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`global-container fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-aura-navy/95 backdrop-blur-xl border-b border-aura-cyan/10 py-3"
           : "bg-transparent py-6"
@@ -28,7 +28,9 @@ export default function Navbar() {
           <div className="relative w-10 h-10">
             <div className="absolute inset-0 bg-gradient-to-br from-aura-cyan to-aura-green rounded-sm opacity-80 group-hover:opacity-100 transition-opacity" />
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-white font-display font-bold text-lg tracking-tight">A</span>
+              <span className="text-white font-display font-bold text-lg tracking-tight">
+                A
+              </span>
             </div>
           </div>
           <div>

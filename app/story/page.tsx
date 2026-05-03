@@ -10,8 +10,10 @@ function useVisible(threshold = 0.2) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold }
+      ([entry]) => {
+        if (entry.isIntersecting) setVisible(true);
+      },
+      { threshold },
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
@@ -25,10 +27,26 @@ export default function StoryPage() {
   const { ref: originsRef, visible: originsVisible } = useVisible(0.1);
 
   const values = [
-    { icon: "🌊", title: "Source", desc: "We travel to the ends of the earth to find the finest raw ingredients — from Finnish winter wheat to Korean goguma sweet potatoes." },
-    { icon: "🔥", title: "Craft", desc: "Every distillation is overseen personally by our Master Distiller. No shortcuts. No compromises. No exceptions." },
-    { icon: "⏳", title: "Patience", desc: "We age until the spirit is ready — not a day before. Our oldest expressions have been maturing for over two decades." },
-    { icon: "✨", title: "Perfection", desc: "Every bottle is tested, tasted, and approved before it carries the AURA name. Our rejection rate is among the highest in the industry." },
+    {
+      icon: "🌊",
+      title: "Source",
+      desc: "We travel to the ends of the earth to find the finest raw ingredients — from Finnish winter wheat to Korean goguma sweet potatoes.",
+    },
+    {
+      icon: "🔥",
+      title: "Craft",
+      desc: "Every distillation is overseen personally by our Master Distiller. No shortcuts. No compromises. No exceptions.",
+    },
+    {
+      icon: "⏳",
+      title: "Patience",
+      desc: "We age until the spirit is ready — not a day before. Our oldest expressions have been maturing for over two decades.",
+    },
+    {
+      icon: "✨",
+      title: "Perfection",
+      desc: "Every bottle is tested, tasted, and approved before it carries the AURA name. Our rejection rate is among the highest in the industry.",
+    },
   ];
 
   return (
@@ -44,12 +62,16 @@ export default function StoryPage() {
             className="absolute top-0 bottom-0 w-px"
             style={{
               left: `${10 + i * 12}%`,
-              background: "linear-gradient(to bottom, transparent, rgba(14,165,233,0.05), transparent)",
+              background:
+                "linear-gradient(to bottom, transparent, rgba(14,165,233,0.05), transparent)",
             }}
           />
         ))}
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20" ref={heroRef}>
+        <div
+          className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20"
+          ref={heroRef}
+        >
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <div
@@ -88,8 +110,8 @@ export default function StoryPage() {
                   transition: "all 0.8s ease 0.7s",
                 }}
               >
-                &ldquo;The finest spirits in the world don&apos;t happen by chance.
-                They happen through obsession.&rdquo;
+                &ldquo;The finest spirits in the world don&apos;t happen by
+                chance. They happen through obsession.&rdquo;
               </div>
             </div>
 
@@ -139,7 +161,9 @@ export default function StoryPage() {
                 className={`grid lg:grid-cols-2 gap-12 items-center ${i % 2 === 1 ? "lg:grid-flow-dense" : ""}`}
                 style={{
                   opacity: originsVisible ? 1 : 0,
-                  transform: originsVisible ? "translateY(0)" : "translateY(40px)",
+                  transform: originsVisible
+                    ? "translateY(0)"
+                    : "translateY(40px)",
                   transition: `all 0.8s ease ${i * 0.2}s`,
                 }}
               >
@@ -166,7 +190,10 @@ export default function StoryPage() {
                   <Link href={`/spirits/${spirit.slug}`}>
                     <button
                       className="btn-outline text-sm"
-                      style={{ borderColor: `${spirit.accentColor}50`, color: spirit.accentColor }}
+                      style={{
+                        borderColor: `${spirit.accentColor}50`,
+                        color: spirit.accentColor,
+                      }}
                     >
                       Discover {spirit.shortName}
                     </button>
@@ -174,7 +201,9 @@ export default function StoryPage() {
                 </div>
 
                 {/* Visual */}
-                <div className={`flex justify-center ${i % 2 === 1 ? "lg:col-start-1" : ""}`}>
+                <div
+                  className={`flex justify-center ${i % 2 === 1 ? "lg:col-start-1" : ""}`}
+                >
                   <div
                     className="glass-card rounded-sm p-12 relative overflow-hidden"
                     style={{
@@ -211,14 +240,20 @@ export default function StoryPage() {
                 className="glass-card glass-card-hover rounded-sm p-8 text-center"
                 style={{
                   opacity: valuesVisible ? 1 : 0,
-                  transform: valuesVisible ? "translateY(0)" : "translateY(50px)",
+                  transform: valuesVisible
+                    ? "translateY(0)"
+                    : "translateY(50px)",
                   transition: `all 0.7s ease ${i * 0.12}s`,
                 }}
               >
                 <div className="text-5xl mb-5">{icon}</div>
-                <h3 className="font-display text-2xl font-bold text-white mb-3">{title}</h3>
+                <h3 className="font-display text-2xl font-bold text-white mb-3">
+                  {title}
+                </h3>
                 <div className="divider mb-4" />
-                <p className="font-body text-sm text-slate-400 leading-relaxed">{desc}</p>
+                <p className="font-body text-sm text-slate-400 leading-relaxed">
+                  {desc}
+                </p>
               </div>
             ))}
           </div>
@@ -229,9 +264,7 @@ export default function StoryPage() {
       <section className="py-20 bg-aura-navy">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-display text-5xl font-bold text-white mb-6">
-            Ready to{" "}
-            <span className="gradient-text">Experience</span>
-            {" "}AURA?
+            Ready to <span className="gradient-text">Experience</span> AURA?
           </h2>
           <p className="font-body text-slate-400 text-lg mb-10">
             Every bottle is an invitation to experience something extraordinary.

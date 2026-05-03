@@ -35,13 +35,20 @@ export const SPIRITS = [
     tastingNotes: ["Crisp", "Clean", "Silky", "Pure", "Subtle Citrus"],
     flavorProfile: {
       nose: "Delicate grain sweetness with a whisper of citrus zest and fresh mineral spring water",
-      palate: "Exceptionally smooth entry, creamy mid-palate with a clean, refreshing finish",
-      finish: "Long, silky finish with a gentle warmth — no harshness, only elegance",
+      palate:
+        "Exceptionally smooth entry, creamy mid-palate with a clean, refreshing finish",
+      finish:
+        "Long, silky finish with a gentle warmth — no harshness, only elegance",
     },
     whatMakesItDifferent:
       "Six-time distillation through our patented diamond-filter system removes all impurities while preserving the natural sweetness of the grain. The water used is glacial melt from the Finnish highlands — among the purest on Earth.",
-    awards: ["World Spirits Award Gold 2023", "San Francisco Spirits Best of Class", "IWSC Silver Medal"],
-    servingSuggestion: "Best served ice-cold, neat or in a crystal-clear martini",
+    awards: [
+      "World Spirits Award Gold 2023",
+      "San Francisco Spirits Best of Class",
+      "IWSC Silver Medal",
+    ],
+    servingSuggestion:
+      "Best served ice-cold, neat or in a crystal-clear martini",
     pairsWith: ["Caviar", "Oysters", "Light Seafood", "Fresh Cucumber"],
     visualEmoji: "🧊",
     badge: "Ultra Premium",
@@ -63,13 +70,20 @@ export const SPIRITS = [
     tastingNotes: ["Smoky", "Vanilla", "Oak", "Dried Fruit", "Warming Spice"],
     flavorProfile: {
       nose: "Rich tobacco, dark dried fruits, warming oak spice with hints of vanilla pod and caramel",
-      palate: "Full-bodied and complex — layers of smoked malt, ripe plum, dark chocolate, and gentle peat",
-      finish: "Extraordinarily long finish with lingering smoke, sweet oak, and a warming, spiced farewell",
+      palate:
+        "Full-bodied and complex — layers of smoked malt, ripe plum, dark chocolate, and gentle peat",
+      finish:
+        "Extraordinarily long finish with lingering smoke, sweet oak, and a warming, spiced farewell",
     },
     whatMakesItDifferent:
       "Our 18-year minimum aging in rare first-fill bourbon casks, finished in Oloroso sherry butts, creates a complexity found in whiskies twice the age. The Scottish Highland climate — with its dramatic temperature swings — accelerates the maturation in ways no other region can replicate.",
-    awards: ["Whisky Magazine Icons of Whisky 2024", "Double Gold San Francisco 2023", "Jim Murray's Whisky Bible 97pts"],
-    servingSuggestion: "Neat with a single large ice sphere, or with a splash of pure Highland spring water",
+    awards: [
+      "Whisky Magazine Icons of Whisky 2024",
+      "Double Gold San Francisco 2023",
+      "Jim Murray's Whisky Bible 97pts",
+    ],
+    servingSuggestion:
+      "Neat with a single large ice sphere, or with a splash of pure Highland spring water",
     pairsWith: ["Dark Chocolate", "Smoked Salmon", "Aged Cheese", "Walnuts"],
     visualEmoji: "🥃",
     badge: "18 Year Aged",
@@ -91,14 +105,26 @@ export const SPIRITS = [
     tastingNotes: ["Sweet Potato", "Floral", "Smooth", "Light", "Clean"],
     flavorProfile: {
       nose: "Delicately floral with a gentle sweetness of roasted sweet potato and fresh rice",
-      palate: "Impossibly smooth and light — a gentle sweetness with subtle earthy undertones and jasmine",
-      finish: "Clean, refreshing finish that leaves you reaching for the next sip",
+      palate:
+        "Impossibly smooth and light — a gentle sweetness with subtle earthy undertones and jasmine",
+      finish:
+        "Clean, refreshing finish that leaves you reaching for the next sip",
     },
     whatMakesItDifferent:
       "While mass-market sojus use diluted ethanol, AURA Soju is traditionally distilled from 100% Korean sweet potato in the Andong method — the oldest and most prestigious soju-making tradition. Jeju Island's naturally alkaline spring water gives it an unmatched softness on the palate.",
-    awards: ["Asia Spirits Challenge Gold 2024", "Hong Kong International Winner", "Beverage Testing Institute 94pts"],
-    servingSuggestion: "Served chilled in a small ceramic cup, or over crushed ice with a citrus garnish",
-    pairsWith: ["Korean BBQ", "Grilled Seafood", "Spicy Dishes", "Light Appetizers"],
+    awards: [
+      "Asia Spirits Challenge Gold 2024",
+      "Hong Kong International Winner",
+      "Beverage Testing Institute 94pts",
+    ],
+    servingSuggestion:
+      "Served chilled in a small ceramic cup, or over crushed ice with a citrus garnish",
+    pairsWith: [
+      "Korean BBQ",
+      "Grilled Seafood",
+      "Spicy Dishes",
+      "Light Appetizers",
+    ],
     visualEmoji: "🌿",
     badge: "Traditional Method",
   },
@@ -113,7 +139,8 @@ export const DIRECTORS = [
     image: null,
     initials: "AM",
     bio: "A visionary distiller with over 40 years in the spirits industry, Sir Alistair founded AURA with a singular mission: to create spirits worthy of the world's most discerning palates. Educated at Oxford and trained under the legendary master distiller Jean-Pierre Dubois, he has dedicated his life to the craft.",
-    quote: "Every bottle we release must be something I'm proud to serve to my family.",
+    quote:
+      "Every bottle we release must be something I'm proud to serve to my family.",
     expertise: ["Master Distillation", "Brand Strategy", "Global Markets"],
     linkedin: "#",
   },
@@ -125,7 +152,8 @@ export const DIRECTORS = [
     image: null,
     initials: "HP",
     bio: "Dr. Park joined AURA as Head of Asian Operations and quickly rose through the ranks with her exceptional business acumen and cultural insight. Under her leadership as CEO, AURA expanded into 47 countries and launched the celebrated AURA Soju line.",
-    quote: "Spirits are a cultural bridge — they bring people together across borders.",
+    quote:
+      "Spirits are a cultural bridge — they bring people together across borders.",
     expertise: ["Global Expansion", "Operations", "Asian Markets"],
     linkedin: "#",
   },
@@ -149,7 +177,8 @@ export const DIRECTORS = [
     image: null,
     initials: "IF",
     bio: "A luxury brand veteran with stints at Hermès and Moët Hennessy, Isabelle crafted AURA's distinctive visual identity and storytelling strategy. She has transformed AURA from a respected distillery into a global luxury icon, winning multiple Cannes Lions for brand work.",
-    quote: "Luxury is not a price point. It's a feeling, a story, a promise kept.",
+    quote:
+      "Luxury is not a price point. It's a feeling, a story, a promise kept.",
     expertise: ["Luxury Branding", "Marketing", "Creative Direction"],
     linkedin: "#",
   },
@@ -161,7 +190,8 @@ export const DIRECTORS = [
     image: null,
     initials: "RM",
     bio: "A Harvard Business School graduate and former Goldman Sachs partner, Rajiv oversees AURA's financial strategy and investor relations. He has successfully guided the company through multiple growth phases, securing significant investment that funded our distillery expansions worldwide.",
-    quote: "Financial discipline enables creative freedom. They are not opposites.",
+    quote:
+      "Financial discipline enables creative freedom. They are not opposites.",
     expertise: ["Finance", "Investment Strategy", "Risk Management"],
     linkedin: "#",
   },
@@ -173,7 +203,8 @@ export const DIRECTORS = [
     image: null,
     initials: "YT",
     bio: "Yuki leads AURA's commitment to environmental stewardship and ethical sourcing. Under her guidance, AURA became the first premium spirits brand to achieve carbon-neutral production. Her work with farming communities across Finland, Scotland, and Korea has set new industry standards.",
-    quote: "The land gives us everything. It is our responsibility to give back.",
+    quote:
+      "The land gives us everything. It is our responsibility to give back.",
     expertise: ["Sustainability", "Ethical Sourcing", "Community Development"],
     linkedin: "#",
   },
@@ -198,5 +229,5 @@ export const NAV_LINKS = [
   { label: "Our Spirits", href: "/spirits" },
   { label: "Our Story", href: "/story" },
   { label: "Board", href: "/board" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/contact" },
 ];

@@ -1,8 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
 
-@tailwind base;
+/* @tailwind base;
 @tailwind components;
-@tailwind utilities;
+@tailwind utilities; */
+
+@import "tailwindcss";
 
 :root {
   --aura-deep: #020b18;
@@ -21,13 +23,18 @@
   --font-body: 'Jost', sans-serif;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* * { margin: 0; padding: 0; box-sizing: border-box; } */
 html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
 body { background-color: var(--aura-deep); color: #e2e8f0; font-family: var(--font-body); overflow-x: hidden; }
 
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--aura-navy); }
 ::-webkit-scrollbar-thumb { background: var(--aura-blue-mid); border-radius: 3px; }
+
+.global-container {
+    @apply max-w-340 mx-auto px-5 md:px-8 lg:px-8 py-2;
+  }
+
 
 .font-display { font-family: var(--font-display); }
 .font-heading { font-family: var(--font-heading); }

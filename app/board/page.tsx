@@ -10,8 +10,10 @@ export default function BoardPage() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.05 }
+      ([entry]) => {
+        if (entry.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.05 },
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
@@ -50,13 +52,12 @@ export default function BoardPage() {
             className="font-display font-bold text-white leading-none mb-6"
             style={{ fontSize: "clamp(3rem, 7vw, 5.5rem)" }}
           >
-            Board of{" "}
-            <span className="gradient-text">Directors</span>
+            Board of <span className="gradient-text">Directors</span>
           </h1>
           <p className="font-body text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            The visionary leaders behind AURA — a team of world-class experts united
-            by a shared belief that exceptional spirits can only come from exceptional
-            people.
+            The visionary leaders behind AURA — a team of world-class experts
+            united by a shared belief that exceptional spirits can only come
+            from exceptional people.
           </p>
         </div>
 
@@ -80,14 +81,16 @@ export default function BoardPage() {
         <div className="glass-card rounded-sm p-12 text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-aura-cyan/5 to-aura-green/5" />
           <div className="relative z-10">
-            <div className="section-label justify-center mb-6">Our Collective Vision</div>
+            <div className="section-label justify-center mb-6">
+              Our Collective Vision
+            </div>
             <blockquote
               className="font-display italic text-white mb-8 leading-relaxed"
               style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)" }}
             >
-              &ldquo;We are united by a single purpose: to create spirits that stand the
-              test of time — products that will still be celebrated a century from now,
-              long after we are gone.&rdquo;
+              &ldquo;We are united by a single purpose: to create spirits that
+              stand the test of time — products that will still be celebrated a
+              century from now, long after we are gone.&rdquo;
             </blockquote>
             <div className="divider mb-6" />
             <p className="font-body text-slate-400 text-sm tracking-[0.15em] uppercase">
@@ -99,10 +102,26 @@ export default function BoardPage() {
         {/* Board values */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
           {[
-            { icon: "🎯", value: "Excellence", desc: "We accept nothing less than perfection in every bottle we produce." },
-            { icon: "🌱", value: "Sustainability", desc: "Stewardship of the land that gives us our ingredients is non-negotiable." },
-            { icon: "🤝", value: "Integrity", desc: "Every decision we make reflects our commitment to honesty and transparency." },
-            { icon: "💡", value: "Innovation", desc: "We respect tradition while never stopping our pursuit of what comes next." },
+            {
+              icon: "🎯",
+              value: "Excellence",
+              desc: "We accept nothing less than perfection in every bottle we produce.",
+            },
+            {
+              icon: "🌱",
+              value: "Sustainability",
+              desc: "Stewardship of the land that gives us our ingredients is non-negotiable.",
+            },
+            {
+              icon: "🤝",
+              value: "Integrity",
+              desc: "Every decision we make reflects our commitment to honesty and transparency.",
+            },
+            {
+              icon: "💡",
+              value: "Innovation",
+              desc: "We respect tradition while never stopping our pursuit of what comes next.",
+            },
           ].map(({ icon, value, desc }, i) => (
             <div
               key={value}
@@ -114,8 +133,12 @@ export default function BoardPage() {
               }}
             >
               <div className="text-3xl mb-3">{icon}</div>
-              <div className="font-display text-xl font-bold text-white mb-2">{value}</div>
-              <p className="font-body text-xs text-slate-400 leading-relaxed">{desc}</p>
+              <div className="font-display text-xl font-bold text-white mb-2">
+                {value}
+              </div>
+              <p className="font-body text-xs text-slate-400 leading-relaxed">
+                {desc}
+              </p>
             </div>
           ))}
         </div>
@@ -133,7 +156,9 @@ export default function BoardPage() {
             <a href={`mailto:${BRAND.email}`} className="btn-primary">
               <span>Email Board Relations</span>
             </a>
-            <a href="#" className="btn-outline">Investor Relations</a>
+            <a href="#" className="btn-outline">
+              Investor Relations
+            </a>
           </div>
         </div>
       </section>
