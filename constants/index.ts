@@ -2,7 +2,9 @@
 // AURA SPIRITS — BRAND CONSTANTS
 // ============================================
 
-export const BRAND = {
+import { Brand, Director, Spirit } from "@/types";
+
+export const BRAND: Brand = {
   name: "AURA",
   tagline: "Crafted Beyond Ordinary",
   subTagline: "Premium spirits distilled from the world's finest ingredients",
@@ -17,7 +19,7 @@ export const BRAND = {
   facebook: "AURA Spirits",
 };
 
-export const SPIRITS = [
+export const SPIRITS: Spirit[] = [
   {
     id: "vodka",
     name: "AURA Vodka",
@@ -52,6 +54,7 @@ export const SPIRITS = [
     pairsWith: ["Caviar", "Oysters", "Light Seafood", "Fresh Cucumber"],
     visualEmoji: "🧊",
     badge: "Ultra Premium",
+    visible: true,
   },
   {
     id: "whiski",
@@ -87,6 +90,7 @@ export const SPIRITS = [
     pairsWith: ["Dark Chocolate", "Smoked Salmon", "Aged Cheese", "Walnuts"],
     visualEmoji: "🥃",
     badge: "18 Year Aged",
+    visible: true,
   },
   {
     id: "soju",
@@ -127,10 +131,11 @@ export const SPIRITS = [
     ],
     visualEmoji: "🌿",
     badge: "Traditional Method",
+    visible: true,
   },
 ];
 
-export const DIRECTORS = [
+export const DIRECTORS: Director[] = [
   {
     id: 1,
     name: "Sir Alistair Montgomery",
@@ -143,6 +148,7 @@ export const DIRECTORS = [
       "Every bottle we release must be something I'm proud to serve to my family.",
     expertise: ["Master Distillation", "Brand Strategy", "Global Markets"],
     linkedin: "#",
+    visible: true,
   },
   {
     id: 2,
@@ -156,6 +162,7 @@ export const DIRECTORS = [
       "Spirits are a cultural bridge — they bring people together across borders.",
     expertise: ["Global Expansion", "Operations", "Asian Markets"],
     linkedin: "#",
+    visible: true,
   },
   {
     id: 3,
@@ -168,6 +175,7 @@ export const DIRECTORS = [
     quote: "The whiski doesn't lie. It tells you everything you need to know.",
     expertise: ["Master Blending", "Product Innovation", "Quality Control"],
     linkedin: "#",
+    visible: true,
   },
   {
     id: 4,
@@ -181,6 +189,7 @@ export const DIRECTORS = [
       "Luxury is not a price point. It's a feeling, a story, a promise kept.",
     expertise: ["Luxury Branding", "Marketing", "Creative Direction"],
     linkedin: "#",
+    visible: true,
   },
   {
     id: 5,
@@ -194,6 +203,7 @@ export const DIRECTORS = [
       "Financial discipline enables creative freedom. They are not opposites.",
     expertise: ["Finance", "Investment Strategy", "Risk Management"],
     linkedin: "#",
+    visible: true,
   },
   {
     id: 6,
@@ -207,6 +217,7 @@ export const DIRECTORS = [
       "The land gives us everything. It is our responsibility to give back.",
     expertise: ["Sustainability", "Ethical Sourcing", "Community Development"],
     linkedin: "#",
+    visible: true,
   },
 ];
 
@@ -231,3 +242,73 @@ export const NAV_LINKS = [
   { label: "Board", href: "/board" },
   { label: "Contact", href: "/contact" },
 ];
+
+export const CONTACTS_DEFAULT = [
+  {
+    id: "c1",
+    fullName: "James Whitfield",
+    email: "james.whitfield@luxurytravel.com",
+    subject: "Wholesale Partnership Inquiry",
+    message:
+      "We are a luxury travel company and would like to discuss stocking AURA spirits in our premium lounges across 12 international airports. Could we schedule a call?",
+    date: "2024-12-15T09:23:00Z",
+    read: false,
+    starred: true,
+  },
+  {
+    id: "c2",
+    fullName: "Mei Chen",
+    email: "mei.chen@asianspirits.hk",
+    subject: "Distribution Rights - Hong Kong",
+    message:
+      "I represent a premium spirits distributor in Hong Kong and Macau. We are very interested in becoming the exclusive distributor for the AURA range in our region.",
+    date: "2024-12-14T14:10:00Z",
+    read: true,
+    starred: false,
+  },
+  {
+    id: "c3",
+    fullName: "Robert Harrington",
+    email: "r.harrington@theglenside.co.uk",
+    subject: "Press & Media Inquiry",
+    message:
+      "I'm a spirits journalist writing a feature for Decanter Magazine on premium Asian-inspired spirits. I'd love to arrange a tasting and interview with your master distiller.",
+    date: "2024-12-13T11:45:00Z",
+    read: false,
+    starred: false,
+  },
+  {
+    id: "c4",
+    fullName: "Sofia Martinez",
+    email: "sofia@cocteleria.es",
+    subject: "Product Question - AURA Soju",
+    message:
+      "Hello, I am a bar owner in Barcelona and we are looking for a premium soju for our cocktail menu. Can you tell me about the minimum order quantities and pricing for the AURA Soju?",
+    date: "2024-12-12T16:30:00Z",
+    read: true,
+    starred: true,
+  },
+  {
+    id: "c5",
+    fullName: "Thomas Brennan",
+    email: "thomas@brennanwines.ie",
+    subject: "Trade Show Collaboration",
+    message:
+      "We are organizing the Dublin International Spirits Expo 2025 and would love AURA to be a featured brand. This would give you incredible exposure to over 5,000 trade visitors.",
+    date: "2024-12-11T08:15:00Z",
+    read: false,
+    starred: false,
+  },
+];
+
+export const ADMIN_PROFILE_DEFAULT = {
+  name: "Alexandra Reid",
+  title: "Brand Administrator",
+  email: "admin@auraspirits.com",
+  phone: "+44 131 555 0182",
+  avatar: null,
+  initials: "AR",
+  role: "Super Admin",
+  lastLogin: "2024-12-15T08:30:00Z",
+  timezone: "Europe/London",
+};
