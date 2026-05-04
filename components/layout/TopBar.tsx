@@ -1,7 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { Bell, Search } from "lucide-react";
-import { ADMIN_PROFILE_DEFAULT } from "@/constants";
+import { useAuth } from "@/app/(context)/AuthContext";
 
 const BREADCRUMBS: Record<string, string> = {
   "/dashboard": "Dashboard",
@@ -14,15 +14,18 @@ const BREADCRUMBS: Record<string, string> = {
 };
 
 export default function TopBar() {
+  const { profile: adminProfil } = useAuth();
   const pathname = usePathname();
   const label = BREADCRUMBS[pathname] || "Page";
-  const profile = ADMIN_PROFILE_DEFAULT;
+  const profile = adminProfil;
 
   return (
     <header className="h-14 flex items-center justify-between px-6 border-b border-aura-cyan/10 bg-aura-navy/50 backdrop-blur-sm sticky top-0 z-30 flex-shrink-0">
       {/* Left — breadcrumb */}
       <div className="flex items-center gap-3 ml-10 lg:ml-0">
-        <span className="font-body text-xs text-slate-500 tracking-wider hidden sm:block">AURA Admin</span>
+        <span className="font-body text-xs text-slate-500 tracking-wider hidden sm:block">
+          AURA Admin
+        </span>
         <span className="text-slate-700 hidden sm:block">/</span>
         <span className="font-body text-sm text-slate-300">{label}</span>
       </div>
@@ -47,7 +50,9 @@ export default function TopBar() {
 
         {/* Avatar */}
         <div className="w-9 h-9 rounded-sm bg-gradient-to-br from-aura-cyan to-aura-teal flex items-center justify-center cursor-pointer">
-          <span className="font-display text-white text-xs font-bold">{profile.initials}</span>
+          <span className="font-display text-white text-xs font-bold">
+            {profile.initials}
+          </span>
         </div>
       </div>
     </header>

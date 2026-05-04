@@ -12,8 +12,8 @@ import {
 } from "lucide-react";
 import PageHeader from "@/components/ui/PageHeader";
 import Toast from "@/components/ui/Toast";
-import { BRAND } from "@/constants";
 import type { Brand } from "@/types";
+import { useAura } from "@/app/(context)/AuraContext";
 
 const Field = ({
   label,
@@ -58,7 +58,8 @@ const Field = ({
 );
 
 export default function BrandPage() {
-  const [form, setForm] = useState<Brand>({ ...BRAND });
+  const { brandData } = useAura();
+  const [form, setForm] = useState<Brand>({ ...brandData });
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{
     msg: string;
@@ -82,7 +83,7 @@ export default function BrandPage() {
   };
 
   const handleReset = () => {
-    setForm({ ...BRAND });
+    setForm({ ...brandData });
     setDirty(false);
   };
 

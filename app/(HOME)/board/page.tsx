@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { DIRECTORS, BRAND } from "@/constants";
 import DirectorCard from "@/components/board/DirectorCard";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { useAura } from "@/app/(context)/AuraContext";
 
 export default function BoardPage() {
+  const { brandData, directors } = useAura();
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -67,7 +68,7 @@ export default function BoardPage() {
       {/* Directors Grid */}
       <section className="py-20 max-w-7xl mx-auto px-6" ref={ref}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-          {DIRECTORS.map((director, index) => (
+          {directors.map((director, index) => (
             <DirectorCard
               key={director.id}
               director={director}
@@ -153,7 +154,7 @@ export default function BoardPage() {
             subtitle="For press inquiries, partnerships, or investor relations — our board is always open to meaningful conversations."
           />
           <div className="flex flex-wrap gap-4 justify-center">
-            <a href={`mailto:${BRAND.email}`} className="btn-primary">
+            <a href={`mailto:${brandData.email}`} className="btn-primary">
               <span>Email Board Relations</span>
             </a>
             <a href="#" className="btn-outline">

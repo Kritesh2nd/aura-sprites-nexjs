@@ -14,10 +14,10 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
-import { ADMIN_PROFILE_DEFAULT } from "@/constants";
+import { useAuth } from "@/app/(context)/AuthContext";
 
 const NAV = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/dashboard/overview", label: "Overview", icon: LayoutDashboard },
   { href: "/dashboard/brand", label: "Brand Settings", icon: Palette },
   { href: "/dashboard/spirits", label: "Spirits", icon: Wine },
   { href: "/dashboard/directors", label: "Directors", icon: Users },
@@ -35,8 +35,9 @@ const SidebarContent = ({
 }: {
   setMobileOpen: (val: boolean) => void;
 }) => {
+  const { profile: adminProfil } = useAuth();
   const pathname = usePathname();
-  const profile = ADMIN_PROFILE_DEFAULT;
+  const profile = adminProfil;
   return (
     <div className="flex flex-col h-full">
       {/* Logo */}
@@ -116,7 +117,7 @@ const SidebarContent = ({
         </div>
 
         <Link
-          href="/logout"
+          href="/dashboard/logout"
           className="flex items-center gap-3 px-3 py-2.5 rounded-sm text-slate-500 hover:text-red-400 hover:bg-red-500/5 transition-all font-body text-sm border-l-2 border-transparent"
         >
           <LogOut size={16} />

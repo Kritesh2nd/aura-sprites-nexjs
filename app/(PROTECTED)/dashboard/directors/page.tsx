@@ -15,8 +15,8 @@ import PageHeader from "@/components/ui/PageHeader";
 import Toast from "@/components/ui/Toast";
 import ConfirmModal from "@/components/ui/ConfirmModal";
 import TagInput from "@/components/ui/TagInput";
-import { DIRECTORS } from "@/constants";
 import type { Director } from "@/types";
+import { useAura } from "@/app/(context)/AuraContext";
 
 const EMPTY_DIRECTOR: Director = {
   id: Date.now(),
@@ -240,7 +240,8 @@ function DirectorForm({
 }
 
 export default function DirectorsPage() {
-  const [directors, setDirectors] = useState<Director[]>(DIRECTORS);
+  const { directors: directorsData } = useAura();
+  const [directors, setDirectors] = useState<Director[]>(directorsData);
   const [editing, setEditing] = useState<Director | null>(null);
   const [adding, setAdding] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Director | null>(null);

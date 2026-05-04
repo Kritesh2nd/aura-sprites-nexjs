@@ -2,9 +2,11 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { BRAND, NAV_LINKS } from "@/constants";
+import { useAura } from "@/app/(context)/AuraContext";
+import { NAV_LINKS } from "@/constants";
 
 export default function Navbar() {
+  const { brandData } = useAura();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -35,7 +37,7 @@ export default function Navbar() {
           </div>
           <div>
             <span className="font-display text-xl font-semibold tracking-[0.15em] text-white">
-              {BRAND.name}
+              {brandData.name}
             </span>
             <div className="text-[9px] font-body tracking-[0.25em] text-aura-cyan/70 uppercase -mt-0.5">
               Spirits

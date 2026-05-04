@@ -2,7 +2,7 @@
 // AURA SPIRITS — BRAND CONSTANTS
 // ============================================
 
-import { Brand, Director, Spirit } from "@/types";
+import { AdminProfile, Brand, Director, Spirit } from "@/types";
 
 export const BRAND: Brand = {
   name: "AURA",
@@ -301,14 +301,14 @@ export const CONTACTS_DEFAULT = [
   },
 ];
 
-export const ADMIN_PROFILE_DEFAULT = {
-  name: "Alexandra Reid",
-  title: "Brand Administrator",
-  email: "admin@auraspirits.com",
-  phone: "+44 131 555 0182",
+export const ADMIN_PROFILE_DEFAULT: AdminProfile = {
+  name: "Kritesh Thapa",
+  title: "Project Lead",
+  email: "kritesh@auraspirits.com",
+  phone: "+977 9818863189",
   avatar: null,
-  initials: "AR",
+  initials: "KTM",
   role: "Super Admin",
   lastLogin: "2024-12-15T08:30:00Z",
-  timezone: "Europe/London",
+  timezone: "Asia/Kathmandu",
 };

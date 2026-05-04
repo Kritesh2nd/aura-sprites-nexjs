@@ -1,28 +1,56 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { BRAND } from "@/constants";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { useAura } from "@/app/(context)/AuraContext";
 
 export default function StorySection() {
+  const { brandData } = useAura();
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.2 }
+      ([entry]) => {
+        if (entry.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.2 },
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
 
   const milestones = [
-    { year: "1987", event: "AURA founded in Edinburgh", detail: "Sir Alistair Montgomery establishes the first distillery in the Scottish Highlands." },
-    { year: "1998", event: "First international award", detail: "AURA Whiski takes Gold at the World Spirits Championships, London." },
-    { year: "2009", event: "Asian expansion", detail: "AURA Soju launches in South Korea, bridging East and West in a single bottle." },
-    { year: "2019", event: "Carbon neutral", detail: "AURA becomes the first premium spirits brand to achieve full carbon neutrality." },
-    { year: "2024", event: "80 countries", detail: "AURA spirits are now enjoyed in over 80 countries across six continents." },
+    {
+      year: "1987",
+      event: "AURA founded in Edinburgh",
+      detail:
+        "Sir Alistair Montgomery establishes the first distillery in the Scottish Highlands.",
+    },
+    {
+      year: "1998",
+      event: "First international award",
+      detail:
+        "AURA Whiski takes Gold at the World Spirits Championships, London.",
+    },
+    {
+      year: "2009",
+      event: "Asian expansion",
+      detail:
+        "AURA Soju launches in South Korea, bridging East and West in a single bottle.",
+    },
+    {
+      year: "2019",
+      event: "Carbon neutral",
+      detail:
+        "AURA becomes the first premium spirits brand to achieve full carbon neutrality.",
+    },
+    {
+      year: "2024",
+      event: "80 countries",
+      detail:
+        "AURA spirits are now enjoyed in over 80 countries across six continents.",
+    },
   ];
 
   return (
@@ -45,23 +73,24 @@ export default function StorySection() {
               className="font-display font-bold text-white leading-tight mb-6"
               style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}
             >
-              A Story Told in{" "}
-              <span className="gradient-text">Every Sip</span>
+              A Story Told in <span className="gradient-text">Every Sip</span>
             </h2>
             <p className="font-body text-slate-400 leading-relaxed mb-6 text-lg">
-              {BRAND.description}
+              {brandData.description}
             </p>
             <p className="font-body text-slate-400 leading-relaxed mb-10">
-              From the frost-swept Finnish plains where our vodka wheat grows, to
-              the ancient peat bogs of the Scottish Highlands where our whiski malt
-              dries, to the volcanic springs of Jeju Island that give our soju its
-              ethereal softness — AURA&apos;s story is written in the land itself.
+              From the frost-swept Finnish plains where our vodka wheat grows,
+              to the ancient peat bogs of the Scottish Highlands where our
+              whiski malt dries, to the volcanic springs of Jeju Island that
+              give our soju its ethereal softness — AURA&apos;s story is written
+              in the land itself.
             </p>
 
             {/* Pull quote */}
             <blockquote className="border-l-2 border-aura-cyan pl-6 mb-10">
               <p className="font-display italic text-2xl text-white leading-relaxed mb-3">
-                &ldquo;We don&apos;t make spirits. We steward them — from earth to glass.&rdquo;
+                &ldquo;We don&apos;t make spirits. We steward them — from earth
+                to glass.&rdquo;
               </p>
               <footer className="font-body text-sm text-aura-cyan tracking-wider">
                 — Sir Alistair Montgomery, Founder

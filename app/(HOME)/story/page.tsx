@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { BRAND, SPIRITS } from "@/constants";
 import SectionHeader from "@/components/ui/SectionHeader";
 import AnimatedBottle from "@/components/ui/AnimatedBottle";
 import Link from "next/link";
+import { useAura } from "@/app/(context)/AuraContext";
 
 function useVisible(threshold = 0.2) {
   const ref = useRef<HTMLDivElement>(null);
@@ -22,6 +22,7 @@ function useVisible(threshold = 0.2) {
 }
 
 export default function StoryPage() {
+  const { brandData, sprites } = useAura();
   const { ref: heroRef, visible: heroVisible } = useVisible(0.1);
   const { ref: valuesRef, visible: valuesVisible } = useVisible(0.2);
   const { ref: originsRef, visible: originsVisible } = useVisible(0.1);
@@ -81,7 +82,7 @@ export default function StoryPage() {
                   transition: "all 0.8s ease 0.2s",
                 }}
               >
-                Est. {BRAND.founded}
+                Est. {brandData.founded}
               </div>
               <h1
                 className="font-display font-bold text-white leading-none mb-6"
@@ -101,7 +102,7 @@ export default function StoryPage() {
                   transition: "all 0.8s ease 0.5s",
                 }}
               >
-                {BRAND.description}
+                {brandData.description}
               </p>
               <div
                 className="font-display italic text-2xl text-white border-l-2 border-aura-cyan pl-6"
@@ -124,7 +125,7 @@ export default function StoryPage() {
               }}
             >
               <div className="relative flex items-end gap-4">
-                {SPIRITS.map((spirit, i) => (
+                {sprites.map((spirit, i) => (
                   <div
                     key={spirit.id}
                     style={{
@@ -155,7 +156,7 @@ export default function StoryPage() {
           />
 
           <div className="space-y-16">
-            {SPIRITS.map((spirit, i) => (
+            {sprites.map((spirit, i) => (
               <div
                 key={spirit.id}
                 className={`grid lg:grid-cols-2 gap-12 items-center ${i % 2 === 1 ? "lg:grid-flow-dense" : ""}`}

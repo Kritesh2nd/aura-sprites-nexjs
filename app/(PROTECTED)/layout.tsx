@@ -1,8 +1,19 @@
+"use client";
+
 import Sidebar from "@/components/layout/Sidebar";
 import TopBar from "@/components/layout/TopBar";
+import { useRouter } from "next/navigation";
 import React from "react";
+import { useAuth } from "../(context)/AuthContext";
 
-const layout = ({ children }: { children: React.ReactNode }) => {
+const ProtectedLayout = ({ children }: { children: React.ReactNode }) => {
+  const { loggedIn } = useAuth();
+
+  const router = useRouter();
+
+  // if (!loggedIn) {
+  //   router.push("/");
+  // }
   return (
     <div className="flex h-screen overflow-hidden bg-aura-deep">
       <Sidebar />
@@ -14,4 +25,4 @@ const layout = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-export default layout;
+export default ProtectedLayout;

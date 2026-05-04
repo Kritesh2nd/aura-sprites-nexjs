@@ -1,20 +1,18 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Award, MapPin, Percent } from "lucide-react";
-import { SPIRITS } from "@/constants";
 import AnimatedBottle from "@/components/ui/AnimatedBottle";
+import { useAura } from "@/app/(context)/AuraContext";
+import { Spirit } from "@/types";
 
 interface Props {
-  params: Promise<{ slug: string }>;
+  params: { slug: string };
+  sprites: Spirit[];
 }
 
-export async function generateStaticParams() {
-  return SPIRITS.map((s) => ({ slug: s.slug }));
-}
-
-export async function generateMetadata({ params }: Props) {
-  const { slug } = await params;
-  const spirit = SPIRITS.find((s) => s.slug === slug);
+export function generateMetadata({ params, sprites }: Props) {
+  const { slug } = params;
+  const spirit = sprites.find((s) => s.slug === slug);
   if (!spirit) return {};
   return {
     title: `${spirit.name} — AURA Spirits`,
@@ -22,19 +20,32 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-export default async function SpiritDetailPage({ params }: Props) {
-  const { slug } = await params;
-  const spirit = SPIRITS.find((s) => s.slug === slug);
+export default function SpiritDetailPage({ params }: Props) {
+  const { sprites } = useAura();
+  const { slug } = params;
+  const spirit = sprites.find((s) => s.slug === slug);
 
   if (!spirit) notFound();
 
-  const otherSpirits = SPIRITS.filter((s) => s.slug !== slug);
+  const otherSpirits = sprites.filter((s) => s.slug !== slug);
 
   const tasteAttributes = [
-    { label: "Smoothness", value: spirit.id === "vodka" ? 95 : spirit.id === "soju" ? 90 : 80 },
-    { label: "Complexity", value: spirit.id === "whiski" ? 95 : spirit.id === "vodka" ? 60 : 55 },
-    { label: "Sweetness", value: spirit.id === "soju" ? 75 : spirit.id === "whiski" ? 65 : 30 },
-    { label: "Body", value: spirit.id === "whiski" ? 90 : spirit.id === "vodka" ? 40 : 45 },
+    {
+      label: "Smoothness",
+      value: spirit.id === "vodka" ? 95 : spirit.id === "soju" ? 90 : 80,
+    },
+    {
+      label: "Complexity",
+      value: spirit.id === "whiski" ? 95 : spirit.id === "vodka" ? 60 : 55,
+    },
+    {
+      label: "Sweetness",
+      value: spirit.id === "soju" ? 75 : spirit.id === "whiski" ? 65 : 30,
+    },
+    {
+      label: "Body",
+      value: spirit.id === "whiski" ? 90 : spirit.id === "vodka" ? 40 : 45,
+    },
   ];
 
   return (
@@ -90,7 +101,10 @@ export default async function SpiritDetailPage({ params }: Props) {
               {spirit.badge}
             </div>
 
-            <div className="section-label mb-4" style={{ color: spirit.accentColor }}>
+            <div
+              className="section-label mb-4"
+              style={{ color: spirit.accentColor }}
+            >
               {spirit.origin} · Est. Craft Spirits
             </div>
 
@@ -114,14 +128,20 @@ export default async function SpiritDetailPage({ params }: Props) {
                 <MapPin size={16} style={{ color: spirit.accentColor }} />
                 <div>
                   <div className="font-body text-xs text-slate-500">Origin</div>
-                  <div className="font-body text-sm text-white font-medium">{spirit.origin}</div>
+                  <div className="font-body text-sm text-white font-medium">
+                    {spirit.origin}
+                  </div>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <Percent size={16} style={{ color: spirit.accentColor }} />
                 <div>
-                  <div className="font-body text-xs text-slate-500">Alcohol</div>
-                  <div className="font-body text-sm text-white font-medium">{spirit.abv}% ABV</div>
+                  <div className="font-body text-xs text-slate-500">
+                    Alcohol
+                  </div>
+                  <div className="font-body text-sm text-white font-medium">
+                    {spirit.abv}% ABV
+                  </div>
                 </div>
               </div>
             </div>
@@ -180,8 +200,16 @@ export default async function SpiritDetailPage({ params }: Props) {
           <div className="grid lg:grid-cols-3 gap-8 mb-16">
             {[
               { label: "Nose", content: spirit.flavorProfile.nose, icon: "👃" },
-              { label: "Palate", content: spirit.flavorProfile.palate, icon: "👅" },
-              { label: "Finish", content: spirit.flavorProfile.finish, icon: "✨" },
+              {
+                label: "Palate",
+                content: spirit.flavorProfile.palate,
+                icon: "👅",
+              },
+              {
+                label: "Finish",
+                content: spirit.flavorProfile.finish,
+                icon: "✨",
+              },
             ].map((item) => (
               <div
                 key={item.label}
@@ -211,7 +239,9 @@ export default async function SpiritDetailPage({ params }: Props) {
               {tasteAttributes.map((attr) => (
                 <div key={attr.label}>
                   <div className="flex justify-between mb-2">
-                    <span className="font-body text-sm text-slate-400">{attr.label}</span>
+                    <span className="font-body text-sm text-slate-400">
+                      {attr.label}
+                    </span>
                     <span
                       className="font-body text-sm font-medium"
                       style={{ color: spirit.accentColor }}
@@ -237,7 +267,8 @@ export default async function SpiritDetailPage({ params }: Props) {
           <div className="grid lg:grid-cols-2 gap-8">
             <div className="glass-card rounded-sm p-8">
               <h3 className="font-display text-2xl font-bold text-white mb-4">
-                What Makes It <span style={{ color: spirit.accentColor }}>Different</span>
+                What Makes It{" "}
+                <span style={{ color: spirit.accentColor }}>Different</span>
               </h3>
               <p className="font-body text-slate-400 leading-relaxed">
                 {spirit.whatMakesItDifferent}
@@ -255,7 +286,9 @@ export default async function SpiritDetailPage({ params }: Props) {
                 >
                   Best Served
                 </div>
-                <p className="font-body text-sm text-slate-300">{spirit.servingSuggestion}</p>
+                <p className="font-body text-sm text-slate-300">
+                  {spirit.servingSuggestion}
+                </p>
               </div>
               <div>
                 <div
@@ -298,8 +331,17 @@ export default async function SpiritDetailPage({ params }: Props) {
                     border: `1px solid ${spirit.accentColor}20`,
                   }}
                 >
-                  <Award size={14} style={{ color: spirit.accentColor, flexShrink: 0, marginTop: 2 }} />
-                  <span className="font-body text-sm text-slate-300">{award}</span>
+                  <Award
+                    size={14}
+                    style={{
+                      color: spirit.accentColor,
+                      flexShrink: 0,
+                      marginTop: 2,
+                    }}
+                  />
+                  <span className="font-body text-sm text-slate-300">
+                    {award}
+                  </span>
                 </div>
               ))}
             </div>
@@ -319,7 +361,9 @@ export default async function SpiritDetailPage({ params }: Props) {
                 <div className="glass-card glass-card-hover rounded-sm p-6 flex items-center gap-4">
                   <span className="text-4xl">{s.visualEmoji}</span>
                   <div>
-                    <div className="font-display text-xl font-bold text-white">{s.name}</div>
+                    <div className="font-display text-xl font-bold text-white">
+                      {s.name}
+                    </div>
                     <div
                       className="font-display italic text-sm"
                       style={{ color: s.accentColor }}

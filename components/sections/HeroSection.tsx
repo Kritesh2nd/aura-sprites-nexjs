@@ -2,10 +2,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-import { BRAND } from "@/constants";
 import AnimatedBottle from "@/components/ui/AnimatedBottle";
+import { useAura } from "@/app/(context)/AuraContext";
 
 export default function HeroSection() {
+  const { brandData } = useAura();
   const [loaded, setLoaded] = useState(false);
   const [activeBottle, setActiveBottle] = useState(0);
   const bottles = ["vodka", "whiski", "soju"] as const;
@@ -31,7 +32,8 @@ export default function HeroSection() {
               height: Math.random() * 2 + 1 + "px",
               left: Math.random() * 100 + "%",
               top: Math.random() * 100 + "%",
-              background: i % 3 === 0 ? "#0ea5e9" : i % 3 === 1 ? "#059669" : "#d4af37",
+              background:
+                i % 3 === 0 ? "#0ea5e9" : i % 3 === 1 ? "#059669" : "#d4af37",
               opacity: Math.random() * 0.5 + 0.1,
               animation: `pulse-glow ${Math.random() * 3 + 2}s ease-in-out infinite`,
               animationDelay: Math.random() * 3 + "s",
@@ -80,7 +82,7 @@ export default function HeroSection() {
               transition: "all 0.8s ease 0.2s",
             }}
           >
-            Est. {BRAND.founded} · Premium Spirits
+            Est. {brandData.founded} · Premium Spirits
           </div>
 
           {/* Main headline */}
@@ -110,7 +112,7 @@ export default function HeroSection() {
           >
             <div className="h-px flex-1 bg-gradient-to-r from-aura-cyan to-transparent max-w-20" />
             <p className="font-display italic text-lg text-slate-300">
-              &ldquo;{BRAND.subTagline}&rdquo;
+              &ldquo;{brandData.subTagline}&rdquo;
             </p>
           </div>
 
@@ -123,9 +125,9 @@ export default function HeroSection() {
               transition: "all 0.8s ease 0.8s",
             }}
           >
-            Three iconic spirits. Three extraordinary stories. One uncompromising
-            standard of quality. Welcome to AURA — where every sip is an
-            experience worth remembering.
+            Three iconic spirits. Three extraordinary stories. One
+            uncompromising standard of quality. Welcome to AURA — where every
+            sip is an experience worth remembering.
           </p>
 
           {/* CTAs */}
@@ -161,8 +163,12 @@ export default function HeroSection() {
               { val: "80+", label: "Countries" },
             ].map(({ val, label }) => (
               <div key={label}>
-                <div className="font-display text-3xl font-bold gradient-text">{val}</div>
-                <div className="font-body text-xs tracking-wider text-slate-500 uppercase mt-1">{label}</div>
+                <div className="font-display text-3xl font-bold gradient-text">
+                  {val}
+                </div>
+                <div className="font-body text-xs tracking-wider text-slate-500 uppercase mt-1">
+                  {label}
+                </div>
               </div>
             ))}
           </div>
@@ -181,7 +187,8 @@ export default function HeroSection() {
           <div
             className="absolute w-80 h-80 rounded-full animate-liquid"
             style={{
-              background: "radial-gradient(ellipse, rgba(14,165,233,0.08) 0%, transparent 70%)",
+              background:
+                "radial-gradient(ellipse, rgba(14,165,233,0.08) 0%, transparent 70%)",
               border: "1px solid rgba(14,165,233,0.08)",
             }}
           />
@@ -209,18 +216,32 @@ export default function HeroSection() {
               {/* Floating tags */}
               <div
                 className="absolute -left-24 top-16 glass-card px-4 py-2.5 rounded-sm"
-                style={{ animation: "float 5s ease-in-out infinite", animationDelay: "0.5s" }}
+                style={{
+                  animation: "float 5s ease-in-out infinite",
+                  animationDelay: "0.5s",
+                }}
               >
-                <div className="font-body text-xs text-slate-400 mb-0.5">Purity</div>
-                <div className="font-display text-lg font-bold text-aura-cyan">6x Distilled</div>
+                <div className="font-body text-xs text-slate-400 mb-0.5">
+                  Purity
+                </div>
+                <div className="font-display text-lg font-bold text-aura-cyan">
+                  6x Distilled
+                </div>
               </div>
 
               <div
                 className="absolute -right-20 bottom-32 glass-card px-4 py-2.5 rounded-sm"
-                style={{ animation: "float 7s ease-in-out infinite", animationDelay: "1.5s" }}
+                style={{
+                  animation: "float 7s ease-in-out infinite",
+                  animationDelay: "1.5s",
+                }}
               >
-                <div className="font-body text-xs text-slate-400 mb-0.5">Score</div>
-                <div className="font-display text-lg font-bold text-aura-green">97 / 100</div>
+                <div className="font-body text-xs text-slate-400 mb-0.5">
+                  Score
+                </div>
+                <div className="font-display text-lg font-bold text-aura-green">
+                  97 / 100
+                </div>
               </div>
             </div>
 
@@ -234,7 +255,9 @@ export default function HeroSection() {
 
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
-        <span className="font-body text-xs tracking-[0.2em] uppercase text-slate-400">Scroll</span>
+        <span className="font-body text-xs tracking-[0.2em] uppercase text-slate-400">
+          Scroll
+        </span>
         <ChevronDown size={16} className="text-aura-cyan animate-bounce" />
       </div>
     </section>

@@ -1,25 +1,34 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { SPIRITS } from "@/constants";
 import SpiritCard from "@/components/spirits/SpiritCard";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Link from "next/link";
+import { useAura } from "@/app/(context)/AuraContext";
 
 export default function SpiritsShowcase() {
+  const { sprites } = useAura();
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
+      ([entry]) => {
+        if (entry.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.1 },
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section className="py-32 relative overflow-hidden" style={{ background: "linear-gradient(180deg, #020b18 0%, #0a1628 50%, #020b18 100%)" }}>
+    <section
+      className="py-32 relative overflow-hidden"
+      style={{
+        background:
+          "linear-gradient(180deg, #020b18 0%, #0a1628 50%, #020b18 100%)",
+      }}
+    >
       {/* Decorative background elements */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-aura-cyan/30 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-aura-green/30 to-transparent" />
@@ -46,7 +55,7 @@ export default function SpiritsShowcase() {
 
         {/* Cards grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {SPIRITS.map((spirit, index) => (
+          {sprites.map((spirit, index) => (
             <div
               key={spirit.id}
               style={{
@@ -63,9 +72,7 @@ export default function SpiritsShowcase() {
         {/* Bottom CTA */}
         <div className="text-center">
           <Link href="/spirits">
-            <button className="btn-outline">
-              View Full Collection
-            </button>
+            <button className="btn-outline">View Full Collection</button>
           </Link>
         </div>
       </div>

@@ -1,14 +1,12 @@
-import { SPIRITS } from "@/constants";
+"use client";
+
 import SpiritCard from "@/components/spirits/SpiritCard";
 import SectionHeader from "@/components/ui/SectionHeader";
 import AnimatedBottle from "@/components/ui/AnimatedBottle";
-
-export const metadata = {
-  title: "Our Spirits — AURA",
-  description: "Discover AURA Vodka, Whiski & Soju — three premium spirits, three extraordinary stories.",
-};
+import { useAura } from "@/app/(context)/AuraContext";
 
 export default function SpiritsPage() {
+  const { sprites } = useAura();
   return (
     <div className="min-h-screen bg-aura-deep">
       {/* Hero */}
@@ -34,9 +32,9 @@ export default function SpiritsPage() {
             Our <span className="gradient-text">Spirits</span>
           </h1>
           <p className="font-body text-slate-400 text-lg max-w-2xl leading-relaxed">
-            Each spirit in the AURA collection represents years of mastery, sourced from
-            the world&apos;s finest distilling regions and crafted to an uncompromising
-            standard of excellence.
+            Each spirit in the AURA collection represents years of mastery,
+            sourced from the world&apos;s finest distilling regions and crafted
+            to an uncompromising standard of excellence.
           </p>
         </div>
 
@@ -46,7 +44,7 @@ export default function SpiritsPage() {
       {/* Spirits grid */}
       <section className="py-20 max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-          {SPIRITS.map((spirit, index) => (
+          {sprites.map((spirit, index) => (
             <SpiritCard key={spirit.id} spirit={spirit} index={index} />
           ))}
         </div>
@@ -65,15 +63,25 @@ export default function SpiritsPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-white/5">
-                  <th className="text-left p-5 font-body text-xs tracking-wider text-aura-cyan uppercase">Spirit</th>
-                  <th className="text-left p-5 font-body text-xs tracking-wider text-aura-cyan uppercase">Origin</th>
-                  <th className="text-left p-5 font-body text-xs tracking-wider text-aura-cyan uppercase">ABV</th>
-                  <th className="text-left p-5 font-body text-xs tracking-wider text-aura-cyan uppercase">Character</th>
-                  <th className="text-left p-5 font-body text-xs tracking-wider text-aura-cyan uppercase">Best For</th>
+                  <th className="text-left p-5 font-body text-xs tracking-wider text-aura-cyan uppercase">
+                    Spirit
+                  </th>
+                  <th className="text-left p-5 font-body text-xs tracking-wider text-aura-cyan uppercase">
+                    Origin
+                  </th>
+                  <th className="text-left p-5 font-body text-xs tracking-wider text-aura-cyan uppercase">
+                    ABV
+                  </th>
+                  <th className="text-left p-5 font-body text-xs tracking-wider text-aura-cyan uppercase">
+                    Character
+                  </th>
+                  <th className="text-left p-5 font-body text-xs tracking-wider text-aura-cyan uppercase">
+                    Best For
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                {SPIRITS.map((spirit, i) => (
+                {sprites.map((spirit, i) => (
                   <tr
                     key={spirit.id}
                     className="border-b border-white/5 hover:bg-aura-cyan/5 transition-colors"
@@ -82,12 +90,18 @@ export default function SpiritsPage() {
                       <div className="flex items-center gap-3">
                         <span className="text-2xl">{spirit.visualEmoji}</span>
                         <div>
-                          <div className="font-display font-bold text-white">{spirit.shortName}</div>
-                          <div className="font-body text-xs text-slate-500">{spirit.badge}</div>
+                          <div className="font-display font-bold text-white">
+                            {spirit.shortName}
+                          </div>
+                          <div className="font-body text-xs text-slate-500">
+                            {spirit.badge}
+                          </div>
                         </div>
                       </div>
                     </td>
-                    <td className="p-5 font-body text-sm text-slate-400">{spirit.origin}</td>
+                    <td className="p-5 font-body text-sm text-slate-400">
+                      {spirit.origin}
+                    </td>
                     <td className="p-5">
                       <span
                         className="font-display text-xl font-bold"
@@ -112,7 +126,9 @@ export default function SpiritsPage() {
                         ))}
                       </div>
                     </td>
-                    <td className="p-5 font-body text-sm text-slate-400">{spirit.servingSuggestion.slice(0, 50)}...</td>
+                    <td className="p-5 font-body text-sm text-slate-400">
+                      {spirit.servingSuggestion.slice(0, 50)}...
+                    </td>
                   </tr>
                 ))}
               </tbody>

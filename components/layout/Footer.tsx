@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   Share2 as Instagram,
@@ -6,9 +8,12 @@ import {
   Phone,
   MapPin,
 } from "lucide-react";
-import { BRAND, NAV_LINKS, SPIRITS } from "@/constants";
+import { NAV_LINKS } from "@/constants";
+import { useAura } from "@/app/(context)/AuraContext";
 
 export default function Footer() {
+  const { brandData, sprites } = useAura();
+
   return (
     <footer
       className="global-container bg-aura-deep border-t border-aura-cyan/10 pt-20 pb-8"
@@ -29,7 +34,7 @@ export default function Footer() {
               </div>
               <div>
                 <div className="font-display text-xl font-semibold tracking-[0.15em] text-white">
-                  {BRAND.name}
+                  {brandData.name}
                 </div>
                 <div className="text-[9px] font-body tracking-[0.25em] text-aura-cyan/70 uppercase">
                   Spirits
@@ -37,7 +42,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="font-body text-sm text-slate-400 leading-relaxed mb-6">
-              {BRAND.description.slice(0, 140)}...
+              {brandData.description.slice(0, 140)}...
             </p>
             <div className="flex gap-3">
               <a
@@ -86,7 +91,7 @@ export default function Footer() {
               Our Spirits
             </h4>
             <ul className="space-y-3">
-              {SPIRITS.map((spirit) => (
+              {sprites.map((spirit) => (
                 <li key={spirit.id}>
                   <Link
                     href={`/spirits/${spirit.slug}`}
@@ -112,7 +117,7 @@ export default function Footer() {
                   className="text-aura-cyan mt-0.5 flex-shrink-0"
                 />
                 <span className="font-body text-sm text-slate-400">
-                  {BRAND.email}
+                  {brandData.email}
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -121,7 +126,7 @@ export default function Footer() {
                   className="text-aura-cyan mt-0.5 flex-shrink-0"
                 />
                 <span className="font-body text-sm text-slate-400">
-                  {BRAND.phone}
+                  {brandData.phone}
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -130,7 +135,7 @@ export default function Footer() {
                   className="text-aura-cyan mt-0.5 flex-shrink-0"
                 />
                 <span className="font-body text-sm text-slate-400">
-                  {BRAND.address}
+                  {brandData.address}
                 </span>
               </li>
             </ul>
@@ -140,8 +145,8 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-body text-xs text-slate-600 tracking-wider">
-            © {new Date().getFullYear()} {BRAND.name} Spirits. All rights
-            reserved. Est. {BRAND.founded}.
+            © {new Date().getFullYear()} {brandData.name} Spirits. All rights
+            reserved. Est. {brandData.founded}.
           </p>
           <p className="font-body text-xs text-slate-600 tracking-wider italic">
             Please drink responsibly. 18+ only.

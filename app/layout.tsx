@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import { AuthProvider } from "./(context)/AuthContext";
+import { AuraProvider } from "./(context)/AuraContext";
 
 export const metadata: Metadata = {
   title: "AURA Spirits — Crafted Beyond Ordinary",
@@ -17,7 +17,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <main>{children}</main>
+        <main>
+          <AuraProvider>
+            <AuthProvider>{children}</AuthProvider>
+          </AuraProvider>
+        </main>
       </body>
     </html>
   );

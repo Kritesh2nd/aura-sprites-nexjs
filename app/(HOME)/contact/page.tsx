@@ -1,7 +1,7 @@
 "use client";
 
+import { useAura } from "@/app/(context)/AuraContext";
 import AnimatedBottle from "@/components/ui/AnimatedBottle";
-import { BRAND, SPIRITS } from "@/constants";
 import { useEffect, useRef, useState } from "react";
 function useVisible(threshold = 0.2) {
   const ref = useRef<HTMLDivElement>(null);
@@ -19,6 +19,7 @@ function useVisible(threshold = 0.2) {
   return { ref, visible };
 }
 export default function ContactSection() {
+  const { brandData } = useAura();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -112,7 +113,7 @@ export default function ContactSection() {
                 transition: "all 0.8s ease 0.2s",
               }}
             >
-              Est. {BRAND.founded}
+              Est. {brandData.founded}
             </div>
             <h1
               className="font-display font-bold text-white leading-none mb-6"

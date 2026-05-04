@@ -16,8 +16,8 @@ import PageHeader from "@/components/ui/PageHeader";
 import Toast from "@/components/ui/Toast";
 import ConfirmModal from "@/components/ui/ConfirmModal";
 import TagInput from "@/components/ui/TagInput";
-import { SPIRITS } from "@/constants";
 import type { Spirit, FlavorProfile } from "@/types";
+import { useAura } from "@/app/(context)/AuraContext";
 
 const EMPTY_SPIRIT: Spirit = {
   id: "",
@@ -82,13 +82,13 @@ function SpiritForm({
 
   return (
     <div
-      className="modal-overlay"
+      className="modal-overlay h-full"
       onClick={(e) => e.target === e.currentTarget && onCancel()}
     >
       <div className="modal-box max-w-2xl w-full">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-aura-cyan/10 sticky top-0 bg-aura-navy z-10">
-          <div>
+        <div className="flex items-center justify-between px-6 py-5 border-b border-aura-cyan/10 sticky top-0 bg-(--aura-navy) z-50 ">
+          <div className="">
             <div className="section-label mb-0.5">Spirits Manager</div>
             <h2 className="font-display text-2xl font-bold text-white">
               {spirit.id ? `Edit ${spirit.name}` : "Add New Spirit"}
@@ -100,7 +100,7 @@ function SpiritForm({
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-aura-cyan/10 px-6">
+        <div className="flex border-b border-aura-cyan/10 px-6 z-10">
           {tabs.map((t) => (
             <button
               key={t}
@@ -316,7 +316,7 @@ function SpiritForm({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-6 py-5 border-t border-aura-cyan/10 sticky bottom-0 bg-aura-navy">
+        <div className="flex items-center justify-between px-6 py-5 border-t border-aura-cyan/10 sticky bottom-0 bg-(--aura-navy)">
           <div className="flex items-center gap-3">
             <span className="font-body text-xs text-slate-500">
               Visible on website
@@ -360,7 +360,8 @@ function SpiritForm({
 }
 
 export default function SpiritsPage() {
-  const [spirits, setSpirits] = useState<Spirit[]>(SPIRITS);
+  const { sprites: SpritesData } = useAura();
+  const [spirits, setSpirits] = useState<Spirit[]>(SpritesData);
   const [editing, setEditing] = useState<Spirit | null>(null);
   const [adding, setAdding] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Spirit | null>(null);
@@ -401,7 +402,7 @@ export default function SpiritsPage() {
   };
 
   return (
-    <div className="page-enter space-y-6">
+    <div className="page-enter space-y-6 h-full">
       <PageHeader
         label="Content Management"
         title="Spirits"
