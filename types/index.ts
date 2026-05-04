@@ -1,4 +1,5 @@
 export interface Brand {
+  id?: string;
   name: string;
   tagline: string;
   subTagline: string;
@@ -78,3 +79,19 @@ export interface AdminProfile {
   lastLogin: string;
   timezone: string;
 }
+
+// ===========================================================================================
+// For API
+
+// Auth API
+export interface LoginDto {
+  email: string;
+  password: string;
+}
+
+export interface LoginResponseDto {
+  accessToken: string;
+  user: AdminProfile;
+}
+
+// Auth API

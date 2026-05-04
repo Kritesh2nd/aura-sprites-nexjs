@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Save,
   RefreshCw,
@@ -14,6 +14,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import Toast from "@/components/ui/Toast";
 import type { Brand } from "@/types";
 import { useAura } from "@/app/(context)/AuraContext";
+import { updateBrand } from "./action";
 
 const Field = ({
   label,
@@ -58,7 +59,7 @@ const Field = ({
 );
 
 export default function BrandPage() {
-  const { brandData } = useAura();
+  const { brandData, setBrandData } = useAura();
   const [form, setForm] = useState<Brand>({ ...brandData });
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{
@@ -77,6 +78,9 @@ export default function BrandPage() {
     await new Promise((r) => setTimeout(r, 900));
     // TODO: replace with API call
     // await fetch('/api/brand', { method: 'PUT', body: JSON.stringify(form) });
+    const { id, createdAt, updatedAt, ...cleanData } = form;
+
+    const res = await updateBrand(cleanData);
     setLoading(false);
     setDirty(false);
     setToast({ msg: "Brand settings saved successfully", type: "success" });
@@ -86,6 +90,11 @@ export default function BrandPage() {
     setForm({ ...brandData });
     setDirty(false);
   };
+
+  useEffect(() => {
+    // console.log("brandData i pro layout", brandData);
+    setForm(brandData);
+  }, [brandData]);
 
   return (
     <div className="page-enter space-y-6 max-w-4xl">

@@ -1,15 +1,36 @@
+"use client";
+
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
-import React from "react";
+import React, { useEffect } from "react";
+import { useAura } from "../(context)/AuraContext";
+import { getBrands } from "../(PROTECTED)/dashboard/brand/action";
 
-const layout = ({ children }: { children: React.ReactNode }) => {
+const HomeLayout = ({ children }: { children: React.ReactNode }) => {
+  const { setBrandData } = useAura();
+
+  useEffect(() => {
+    const fetchBrands = async () => {
+      try {
+        const data = await getBrands();
+
+        if (data.length > 0) {
+          setBrandData(data[0]);
+        }
+      } catch (err) {
+        console.error("Failed to fetch brands:", err);
+      }
+    };
+
+    fetchBrands();
+  }, [setBrandData]);
   return (
     <div>
       <Navbar />
-      <main className="global-container">{children}</main>
+      <main className="global-containerrr">{children}</main>
       <Footer />
     </div>
   );
 };
 
-export default layout;
+export default HomeLayout;

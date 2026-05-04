@@ -7,8 +7,8 @@ import { createContext, useContext, useState, ReactNode } from "react";
 type AuthContextType = {
   loggedIn: boolean;
   setLoggedIn: (loggedIn: boolean) => void;
-  refreshToken: string;
-  setRefreshToken: (refreshToken: string) => void;
+  accessToken: string;
+  setAccessToken: (accessToken: string) => void;
   profile: AdminProfile;
   setProfile: (profile: AdminProfile) => void;
 };
@@ -30,7 +30,7 @@ type AuthProviderProps = {
 export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [profile, setProfile] = useState<AdminProfile>(ADMIN_PROFILE_DEFAULT);
   const [loggedIn, setLoggedIn] = useState<boolean>(false);
-  const [refreshToken, setRefreshToken] = useState<string>("");
+  const [accessToken, setAccessToken] = useState<string>("");
 
   return (
     <AuthContext.Provider
@@ -39,8 +39,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         setProfile,
         loggedIn,
         setLoggedIn,
-        refreshToken,
-        setRefreshToken,
+        accessToken,
+        setAccessToken,
       }}
     >
       {children}

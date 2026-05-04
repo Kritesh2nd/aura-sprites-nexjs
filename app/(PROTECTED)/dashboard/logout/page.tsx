@@ -2,17 +2,23 @@
 import { useState } from "react";
 import { LogOut, ArrowLeft, RefreshCw } from "lucide-react";
 import Link from "next/link";
+import { useAuth } from "@/app/(context)/AuthContext";
+import { removeLocalStorage, setLocalStorage } from "@/common";
+import { useRouter } from "next/navigation";
 
 export default function LogoutPage() {
+  const router = useRouter();
+  const { setLoggedIn, setAccessToken } = useAuth();
   const [loading, setLoading] = useState(false);
 
   const handleLogout = async () => {
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1000));
-    // TODO: clear session / call auth API
-    // router.push('/login');
+    await new Promise((r) => setTimeout(r, 500));
     setLoading(false);
-    alert("Logged out — redirect to /login here");
+    setLoggedIn(false);
+    setAccessToken("");
+    removeLocalStorage("token");
+    router.push("/login");
   };
 
   return (
@@ -27,8 +33,8 @@ export default function LogoutPage() {
           Sign Out
         </h1>
         <p className="font-body text-sm text-slate-400 leading-relaxed mb-8">
-          Are you sure you want to log out of the AURA Admin Panel?
-          Any unsaved changes will be lost.
+          Are you sure you want to log out of the AURA Admin Panel? Any unsaved
+          changes will be lost.
         </p>
 
         <div className="aura-divider mb-8" />
@@ -40,9 +46,15 @@ export default function LogoutPage() {
             disabled={loading}
           >
             {loading ? (
-              <><RefreshCw size={15} className="animate-spin" /><span>Signing Out...</span></>
+              <>
+                <RefreshCw size={15} className="animate-spin" />
+                <span>Signing Out...</span>
+              </>
             ) : (
-              <><LogOut size={15} /><span>Yes, Log Me Out</span></>
+              <>
+                <LogOut size={15} />
+                <span>Yes, Log Me Out</span>
+              </>
             )}
           </button>
 
